@@ -1,0 +1,16 @@
+services:
+  app:
+    build: ./app
+    container_name: concrete_ops_app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://dev:250768@host.docker.internal:5432/sandbox
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    command: >
+      uvicorn main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload

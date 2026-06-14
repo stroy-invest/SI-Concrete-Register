@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% from "_status_badge.html" import status_badge %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="mb-0">Dashboard</h3>
+        <div class="text-muted">
+            Оперативний стан заявок на бетон
+        </div>
+    </div>
+
+    <a href="/requests/new" class="btn btn-primary">
+        Нова заявка
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Всього заявок</div>
+                <div class="fs-2 fw-bold">{{ total_requests }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Обсяг заявок, м³</div>
+                <div class="fs-2 fw-bold">{{ total_volume or 0 }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Погоджено / заплановано</div>
+                <div class="fs-2 fw-bold">{{ active_requests }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Скасовано</div>
+                <div class="fs-2 fw-bold">{{ cancelled_requests }}</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">
+                Заявки за статусами
+            </div>
+            <div class="card-body">
+                {% for row in status_summary %}
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <div>{{ status_badge(row.status_code) }}</div>
+                        <div class="fw-bold">{{ row.cnt }}</div>
+                    </div>
+                {% endfor %}
+
+                {% if not status_summary %}
+                    <div class="text-muted">Даних поки що немає.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">
+                Останні заявки
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>№</th>
+                        <th>Об'єкт</th>
+                        <th>Марка</th>
+                        <th class="text-end">м³</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for r in latest_requests %}
+                    <tr>
+                        <td>{{ r.request_no }}</td>
+                        <td>{{ r.object_name }}</td>
+                        <td>{{ r.concrete_grade.code }}</td>
+                        <td class="text-end">{{ r.volume }}</td>
+                        <td>{{ r.delivery_date }}</td>
+                        <td>{{ status_badge(r.status_code) }}</td>
+                        <td class="text-end">
+                            <a href="/requests/{{ r.id }}/edit" class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                {% if not latest_requests %}
+                    <div class="p-3 text-muted">
+                        Заявок поки що немає.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

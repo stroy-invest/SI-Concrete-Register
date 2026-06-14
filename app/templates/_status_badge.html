@@ -1,0 +1,19 @@
+{% macro status_badge(code) %}
+    {% if code == "DRAFT" %}
+        <span class="badge bg-secondary">Чернетка</span>
+    {% elif code == "APPROVED" %}
+        <span class="badge bg-primary">Погоджено</span>
+    {% elif code == "PLANNED" %}
+        <span class="badge bg-info text-dark">Заплановано</span>
+    {% elif code == "IN_PRODUCTION" %}
+        <span class="badge bg-warning text-dark">У виробництві</span>
+    {% elif code == "SHIPPED" %}
+        <span class="badge bg-success">Відвантажено</span>
+    {% elif code == "CLOSED" %}
+        <span class="badge bg-dark">Закрито</span>
+    {% elif code == "CANCELLED" %}
+        <span class="badge bg-danger">Скасовано</span>
+    {% else %}
+        <span class="badge bg-secondary">{{ code }}</span>
+    {% endif %}
+{% endmacro %}

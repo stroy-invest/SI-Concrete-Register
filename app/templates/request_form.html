@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Нова заявка на бетон</h3>
+
+{% if error_message %}
+<div class="alert alert-danger mt-3">
+    {{ error_message }}
+</div>
+{% endif %}
+
+<form method="post" action="/requests/new" class="card p-4 bg-white mt-3">
+
+    <div class="mb-3">
+        <label class="form-label">№ заявки</label>
+        <input
+            type="text"
+            name="request_no"
+            class="form-control"
+            placeholder="REQ-0002"
+            value="{{ form_data.request_no if form_data else '' }}"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Об'єкт</label>
+        <input
+            type="text"
+            name="object_name"
+            class="form-control"
+            placeholder="Назва будівельного об'єкта"
+            value="{{ form_data.object_name if form_data else '' }}"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Марка бетону</label>
+        <select name="concrete_grade_id" class="form-select" required>
+            {% for grade in grades %}
+            <option
+                value="{{ grade.id }}"
+                {% if form_data and form_data.concrete_grade_id == grade.id %}selected{% endif %}
+            >
+                {{ grade.code }} — {{ grade.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Обсяг, м³</label>
+        <input
+            type="number"
+            step="0.001"
+            name="volume"
+            class="form-control"
+            value="{{ form_data.volume if form_data else '' }}"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Дата доставки</label>
+        <input
+            type="date"
+            name="delivery_date"
+            class="form-control"
+            value="{{ form_data.delivery_date if form_data else '' }}"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Час доставки</label>
+        <input
+            type="time"
+            name="delivery_time"
+            class="form-control"
+            value="{{ form_data.delivery_time if form_data else '' }}"
+        >
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Коментар</label>
+        <textarea
+            name="comment"
+            class="form-control"
+            rows="3"
+        >{{ form_data.comment if form_data else '' }}</textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">
+            Зберегти
+        </button>
+
+        <a href="/requests" class="btn btn-secondary">
+            Назад
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

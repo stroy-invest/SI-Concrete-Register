@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_status_badge.html" import status_badge %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="mb-0">План виробництва</h3>
+        <div class="text-muted">
+            Автоматичне планування погоджених заявок з урахуванням добової потужності
+        </div>
+    </div>
+
+    <form method="post" action="/production-plans/auto">
+        <button type="submit" class="btn btn-success">
+            Автоматично сформувати план
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="alert alert-info">
+    <div><strong>Планування виконано.</strong></div>
+    <div>Заплановано: {{ result.planned_count }}</div>
+    <div>Не заплановано: {{ result.skipped_count }}</div>
+</div>
+
+{% if result.skipped %}
+<div class="alert alert-warning">
+    <strong>Не заплановані заявки:</strong>
+
+    <ul class="mb-0">
+        {% for item in result.skipped %}
+        <li>
+            {{ item.request_no }} —
+            {{ item.volume }} м³,
+            дата {{ item.plan_date }},
+            доступно {{ item.available_qty }} м³.
+            Причина: {{ item.reason }}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endif %}
+
+<table class="table table-bordered table-hover bg-white align-middle shadow-sm">
+    <thead class="table-light">
+    <tr>
+        <th>Дата плану</th>
+        <th>Час</th>
+        <th>№ заявки</th>
+        <th>Об'єкт</th>
+        <th>Марка бетону</th>
+        <th class="text-end">План, м³</th>
+        <th>Статус плану</th>
+        <th>Статус заявки</th>
+        <th>Коментар</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for p in plans %}
+    <tr>
+        <td>{{ p.plan_date }}</td>
+        <td>{{ p.planned_time or "" }}</td>
+        <td>{{ p.request.request_no }}</td>
+        <td>{{ p.request.object_name }}</td>
+        <td>{{ p.request.concrete_grade.code }}</td>
+        <td class="text-end">{{ p.planned_volume }}</td>
+        <td>{{ p.status_code }}</td>
+        <td>{{ status_badge(p.request.status_code) }}</td>
+        <td>{{ p.comment or "" }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% if not plans %}
+<div class="alert alert-info">
+    План виробництва поки що порожній.
+</div>
+{% endif %}
+
+{% endblock %}
