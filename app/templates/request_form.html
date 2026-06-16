@@ -68,9 +68,13 @@
             type="date"
             name="delivery_date"
             class="form-control"
-            value="{{ form_data.delivery_date if form_data else '' }}"
+            min="{{ min_delivery_date }}"
+            value="{{ form_data.delivery_date if form_data else min_delivery_date }}"
             required
         >
+    </div>
+    <div class="form-text">
+        Мінімальна доступна дата заявки: {{ min_delivery_date }}.
     </div>
 
     <div class="mb-3">

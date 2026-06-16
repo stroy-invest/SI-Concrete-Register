@@ -15,7 +15,10 @@ from models import (
     ProductionPlanStatus
 )
 from datetime import datetime
-from services.request_validation import validate_delivery_date
+from services.request_validation import (
+    validate_delivery_date,
+    get_min_allowed_delivery_date
+)
 from services.production_planner import auto_plan_production
 
 app = FastAPI(
@@ -141,7 +144,8 @@ def new_request_page(
         context={
             "grades": grades,
             "error_message": None,
-            "form_data": None
+            "form_data": None,
+            "min_delivery_date": get_min_allowed_delivery_date()
         }
     )
 
@@ -188,7 +192,8 @@ def create_request_from_form(
                     "delivery_date": delivery_date,
                     "delivery_time": delivery_time,
                     "comment": comment
-                }
+                },
+                "min_delivery_date": get_min_allowed_delivery_date()
             },
             status_code=400
         )
