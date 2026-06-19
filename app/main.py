@@ -5,14 +5,12 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, or_
 
 from db import test_connection, get_schemas, get_db
-from models import ConcreteRequest, ConcreteGrade
 from routers.requests import router as requests_router
 from models import (
     ConcreteRequest,
     ConcreteGrade,
     RequestStatus,
-    ProductionPlan,
-    ProductionPlanStatus
+    ProductionPlan
 )
 from datetime import datetime
 from services.request_validation import (

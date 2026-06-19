@@ -8,8 +8,6 @@ from sqlalchemy import (
     Text,
     ForeignKey,
     Boolean,
-    DateTime,
-    func,
 )
 from sqlalchemy.orm import relationship
 
